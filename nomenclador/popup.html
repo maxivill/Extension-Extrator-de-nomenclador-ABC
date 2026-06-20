@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 360px;
+      padding: 20px;
+      font-family: 'Segoe UI', system-ui, Arial, sans-serif;
+      background: #f8fafc;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .header-icon {
+      width: 32px;
+      height: 32px;
+      background: #2563eb;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    .header h1 {
+      font-size: 16px;
+      color: #1e293b;
+      font-weight: 600;
+    }
+    .header .subtitle {
+      font-size: 11px;
+      color: #64748b;
+    }
+    .stats-box {
+      background: white;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .stats-box .label {
+      font-size: 12px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .stats-box .count {
+      font-size: 36px;
+      font-weight: 700;
+      color: #2563eb;
+      margin: 4px 0;
+    }
+    .stats-box .count span { font-size: 16px; color: #94a3b8; }
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: #1d4ed8; }
+    .btn-primary:disabled {
+      background: #93c5fd;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      width: 100%;
+      padding: 10px;
+      background: transparent;
+      color: #64748b;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+      transition: background 0.15s;
+    }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .status {
+      margin-top: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      min-height: 20px;
+    }
+    .status.info { background: #eff6ff; color: #1e40af; }
+    .status.success { background: #f0fdf4; color: #166534; }
+    .status.error { background: #fef2f2; color: #991b1b; }
+    .footer {
+      margin-top: 12px;
+      font-size: 10px;
+      color: #94a3b8;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">N</div>
+    <div>
+      <h1>Nomenclador ABC</h1>
+      <div class="subtitle">Extractor de datos &mdash; PBA</div>
+    </div>
+  </div>
+
+  <div class="stats-box">
+    <div class="label">Registros acumulados</div>
+    <div class="count" id="counter">0</div>
+  </div>
+
+  <button class="btn-primary" id="extractBtn">Extraer Registros en Pantalla</button>
+  <button class="btn-secondary" id="clearBtn">Limpiar acumulados</button>
+
+  <div class="status info" id="status">Listo para extraer</div>
+
+  <div class="footer">Los datos se descargan como <code>nomenclador_abc_extraido.json</code></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

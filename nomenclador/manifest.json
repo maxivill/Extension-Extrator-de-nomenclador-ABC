@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Nomenclador ABC Data Extractor",
+  "version": "1.0.0",
+  "description": "Extrae y exporta registros de la tabla de nomencladores de ABC (Provincia de Buenos Aires)",
+  "permissions": [
+    "activeTab",
+    "downloads",
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://misaplicaciones3.abc.gob.ar/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Nomenclador ABC Extractor"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://misaplicaciones3.abc.gob.ar/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
